@@ -12,8 +12,8 @@
 
 ## Live Demo
 
-- **Deployed Game:** *(Add your live Netlify / Vercel URL here after deploying)*
-- **Repository:** *(Add your public GitHub repository URL here)*
+- **Deployed Game:** https://henamiya.netlify.app/ 
+- **Repository:** https://github.com/Akshitha-hub348/HANAMIYA
 
 ---
 
