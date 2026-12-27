@@ -28,6 +28,35 @@ Meet **HANA**, a mischievous little fox who receives a golden invitation to beco
 - Make **Hana the living star** across every screen — walking, idling, reacting to food stalls, climbing bridges, celebrating victories, and wearing unlocked accessories.
 - Engineer a **zero-asset, silky-smooth browser experience** with procedural graphics, spring physics, and synthesized Web Audio.
 
+## ⭐ IMPORTANT: Complete All 4 Festival Attractions to Unlock the Grand Sakura City!
+
+**Don't miss the biggest part of HANAMIYA!**
+
+HANAMIYA follows a progressive festival adventure. Players must complete **all FOUR festival attractions at least once** to earn their four Hanko stamps and unlock the magnificent **Grand Sakura Festival Street**.
+
+### Your Four Challenges:
+1. 🌸 **Petal Dash** – Collect petals and overcome obstacles.
+2. 🏮 **Lantern Master** – Test your memory by repeating lantern sequences.
+3. 🍡 **Dango Tower** – Build a perfectly balanced dango tower.
+4. 🐟 **Koi Carnival** – Solve the koi pond pipe-connection puzzle.
+
+### 🔓 The Grand Unlock
+Once all four attractions have been completed and all four stamps are collected, the Grand Sakura Festival Street becomes accessible!
+
+And that's where the extraordinary adventure begins:
+
+- Explore a beautiful, expansive festival avenue.
+- Discover interactive food stalls and festival activities.
+- Cross the magnificent Koi Bridge.
+- Find all **8 hidden Golden Sakura Charms**.
+- Experience the spectacular **Hanabi Night Fireworks Finale**!
+
+<blockquote>
+🌸 **IMPORTANT FOR PLAYERS:** Playing only one or two attractions will not unlock the city. You must complete all FOUR attractions at least once to experience the full HANAMIYA adventure.
+</blockquote>
+
+**Play all four. Collect all four stamps. Unlock the city. Experience the grand finale!**
+
 ---
 
 ## 2. Festival Theme & Concept
