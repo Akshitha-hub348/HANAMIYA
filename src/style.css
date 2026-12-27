@@ -1,0 +1,1582 @@
+:root{
+  --vermilion:#cf2d2a;
+  --vermilion-dark:#a61f1e;
+  --crimson:#88191b;
+  --washi:#faf0df;
+  --cream:#f2e2c4;
+  --parchment:#e6d0ae;
+  --ink:#2a1f1b;
+  --bark:#685b4c;
+  --gold:#d9a13b;
+  --gold-bright:#f3cb6e;
+  --sage:#5e7354;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  height:100dvh;
+  overflow:hidden;
+  font:600 15px/1.45 'Plus Jakarta Sans',sans-serif;
+  color:var(--ink);
+  background:var(--vermilion);
+  touch-action:manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+  overscroll-behavior:none;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3.5 2.5L21 11.2L12.6 13.4L10 21.5Z' fill='%23faf0df' stroke='%232a1f1b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='3.8' cy='2.8' r='1.6' fill='%23cf2d2a'/%3E%3C/svg%3E") 3 2,auto;
+}
+
+#bg,#fx,#stage,#ui{position:fixed;inset:0;width:100%;height:100%}
+#stage canvas,.street-cv,.hanabi-cv,.promenade{touch-action:none}
+#fx{pointer-events:none;z-index:20}
+#ui{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:safe center;
+  gap:16px;
+  padding:20px 16px 58px;
+  overflow:auto;
+  z-index:5;
+  text-align:center;
+}
+#ui.playing{pointer-events:none}
+.playing button{pointer-events:auto}
+#ui.village-mode{
+  justify-content:space-between;
+  padding:66px 0 0;
+  overflow:hidden;
+}
+
+/* ---------- Editorial Poster Title ---------- */
+.logo{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.logo-top{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.hanko{
+  display:inline-grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border:2.5px solid var(--washi);
+  outline:2px solid var(--vermilion-dark);
+  border-radius:6px;
+  background:var(--crimson);
+  color:var(--washi);
+  font:800 13px/1 'Shippori Mincho',serif;
+  letter-spacing:.04em;
+  box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(-5deg);
+}
+.logo-eyebrow{
+  font:700 11px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--washi);
+  padding:6px 12px;
+  border:1.5px solid rgba(250,240,223,.7);
+  background:rgba(42,31,27,.18);
+}
+.logo h1{
+  font:800 clamp(48px,10vw,112px)/.98 'Cinzel',serif;
+  letter-spacing:.13em;
+  text-indent:.13em;
+  margin:4px 0 0;
+  color:var(--washi);
+  text-shadow:4px 4px 0 var(--ink), 8px 8px 0 rgba(42,31,27,.22);
+}
+.logo-rule{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:min(340px,76vw);
+  color:var(--gold-bright);
+  font-size:12px;
+}
+.logo-rule::before,.logo-rule::after{
+  content:'';
+  flex:1;
+  height:2px;
+  background:var(--washi);
+  box-shadow:0 2px 0 rgba(42,31,27,.25);
+}
+.logo p{
+  margin:0;
+  font:italic 600 clamp(18px,2.5vw,25px)/1.2 'Cormorant Garamond',serif;
+  letter-spacing:.08em;
+  color:var(--washi);
+  text-shadow:0 2px 0 rgba(42,31,27,.45);
+}
+
+h2{
+  font:700 clamp(24px,3.8vw,32px)/1.15 'Shippori Mincho',serif;
+  letter-spacing:.03em;
+  margin:0 0 6px;
+  color:var(--vermilion-dark);
+}
+
+/* ---------- Crisp Woodblock Tactile Buttons ---------- */
+button{
+  position:relative;
+  font:800 13px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink);
+  background:var(--washi);
+  border:2.5px solid var(--ink);
+  border-radius:10px;
+  padding:13px 26px;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s ease, box-shadow .14s ease, background .14s ease, color .14s ease;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3.5 2.5L21 11.2L12.6 13.4L10 21.5Z' fill='%23cf2d2a' stroke='%232a1f1b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='3.8' cy='2.8' r='1.6' fill='%23f3cb6e'/%3E%3C/svg%3E") 3 2,pointer;
+}
+button:hover{
+  transform:translate(-1.5px,-1.5px);
+  box-shadow:6px 6px 0 var(--ink);
+}
+button:active{
+  transform:translate(2.5px,2.5px);
+  box-shadow:1px 1px 0 var(--ink);
+}
+button.btn-primary{
+  background:var(--vermilion);
+  color:var(--washi);
+  border-color:var(--ink);
+  font:700 14px/1 'Cinzel',serif;
+  letter-spacing:.18em;
+  padding:15px 38px;
+}
+button.btn-primary:hover{background:#b82422}
+button.btn-primary.on-red{
+  background:var(--ink);
+  color:var(--gold-bright);
+  border-color:var(--washi);
+  box-shadow:5px 5px 0 rgba(42,31,27,.45);
+}
+button.btn-primary.on-red:hover{background:#3d2d27}
+button.btn-secondary{
+  background:var(--washi);
+  color:var(--ink);
+  padding:15px 28px;
+}
+button.btn-sm{padding:10px 18px;font-size:11.5px}
+button.btn-util{
+  font:700 11px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.12em;
+  padding:8px 14px;
+  border-radius:999px;
+  background:var(--washi);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:2.5px 2.5px 0 var(--ink);
+}
+button.btn-ico{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+button.btn-ico .u-ico{
+  width:15px;
+  height:15px;
+  flex:none;
+}
+button.btn-ico.is-on{
+  background:var(--washi);
+  color:var(--ink);
+}
+button.btn-ico.is-off{
+  background:var(--cream);
+  color:var(--bark);
+  border-style:dashed;
+  opacity:.82;
+}
+
+/* ---------- Bespoke Woodblock Game Medallion Icons ---------- */
+.g-icon{
+  width:56px;
+  height:56px;
+  display:block;
+  filter:drop-shadow(0 4px 0 rgba(42,31,27,.28));
+}
+.booth-medallion{
+  position:relative;
+  margin-bottom:-14px;
+  z-index:3;
+  transition:transform .22s cubic-bezier(.2,1.4,.4,1);
+}
+.booth-medallion .g-icon{
+  width:54px;
+  height:54px;
+}
+.booth:hover .booth-medallion,
+.booth.near .booth-medallion{
+  transform:translateY(-6px) scale(1.08);
+}
+.start-emblem{
+  display:flex;
+  justify-content:center;
+  margin-bottom:8px;
+}
+.start-emblem .g-icon{
+  width:72px;
+  height:72px;
+}
+
+/* ---------- Hanabi Night Fireworks Finale ---------- */
+.hanabi-wrap{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+.hanabi-cv{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:crosshair;
+}
+.hanabi-hud{
+  position:fixed;
+  top:12px;
+  left:12px;
+  right:12px;
+  z-index:16;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.hanabi-meter{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--washi);
+  border:2.5px solid var(--ink);
+  border-radius:999px;
+  padding:7px 14px;
+  box-shadow:3px 3px 0 var(--ink);
+  font:800 11.5px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.06em;
+}
+.hb-bar{
+  width:clamp(80px,18vw,160px);
+  height:10px;
+  border-radius:999px;
+  background:var(--parchment);
+  border:1.5px solid var(--ink);
+  overflow:hidden;
+}
+.hb-bar i{
+  display:block;
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--vermilion),var(--gold-bright));
+  transition:width .25s ease;
+}
+.hanabi-hint{
+  position:fixed;
+  top:64px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:15;
+  background:rgba(250,240,223,.92);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  border-radius:999px;
+  padding:5px 14px;
+  font:700 11.5px/1.2 'Plus Jakarta Sans',sans-serif;
+  pointer-events:none;
+  white-space:nowrap;
+  box-shadow:2.5px 2.5px 0 var(--ink);
+}
+.hanabi-hana{
+  position:fixed;
+  left:10%;
+  bottom:8px;
+  z-index:14;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+}
+.hanabi-hana-svg{
+  width:clamp(96px,15vw,138px);
+  height:auto;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));
+}
+.hanabi-done{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:grid;
+  place-items:center;
+  background:rgba(18,4,8,.52);
+  backdrop-filter:blur(5px);
+}
+.hanabi-done[hidden]{display:none}
+.hanabi-intro{
+  position:fixed;
+  inset:0;
+  z-index:19;
+  display:grid;
+  place-items:center;
+  padding:18px;
+  background:rgba(18,4,8,.42);
+  backdrop-filter:blur(3px);
+}
+.hanabi-intro[hidden]{display:none}
+.hanabi-intro-card{max-width:min(490px,94vw)}
+.hb-guide{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin:12px 0 18px;
+  text-align:left;
+}
+.hb-rule{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--cream);
+  border:2px solid var(--ink);
+  border-radius:10px;
+  padding:9px 12px;
+}
+.hb-rule strong{display:block;font-size:13px;color:var(--ink)}
+.hb-rule small{display:block;font-size:12px;color:var(--bark);line-height:1.35}
+.hb-dot{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  flex:none;
+  border:3px solid var(--ink);
+}
+.hb-dot.gold{background:#f3cb6e;box-shadow:0 0 10px rgba(243,203,110,.8)}
+.hb-dot.twin{background:linear-gradient(135deg,#faf0df 50%,#f3cb6e 50%);border-style:dashed}
+.hb-dot.shadow{background:#cf2d2a;box-shadow:0 0 8px rgba(207,45,42,.75)}
+
+/* ---------- Blossom Bloom Street Micro-Game ---------- */
+.bloom-mini{
+  position:fixed;
+  inset:0;
+  z-index:22;
+  display:grid;
+  place-items:center;
+  background:rgba(28,8,12,.36);
+  backdrop-filter:blur(3px);
+}
+.bloom-mini[hidden]{display:none}
+.bloom-card{
+  background:var(--washi);
+  border:3px solid var(--ink);
+  outline:1.5px solid var(--gold);
+  outline-offset:-7px;
+  border-radius:18px;
+  padding:20px 24px;
+  box-shadow:7px 7px 0 var(--ink);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  max-width:min(340px,90vw);
+  color:var(--ink);
+}
+.bloom-tag{
+  background:var(--gold-bright);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  border-radius:999px;
+  padding:4px 12px;
+  font:800 11px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.bloom-sub{margin:0;font-size:13px;color:var(--bark)}
+.bloom-ring{
+  position:relative;
+  width:154px;
+  height:154px;
+  border-radius:50%;
+  border:2px dashed var(--gold);
+  display:grid;
+  place-items:center;
+  margin:4px 0;
+  animation:bloomSpin 12s linear infinite;
+}
+.bloom-core{
+  font-size:34px;
+  color:var(--vermilion);
+  animation:bloomSpin 12s linear infinite reverse;
+}
+.bloom-petal{
+  position:absolute;
+  width:42px;
+  height:42px;
+  border-radius:50% 50% 50% 0;
+  padding:0;
+  background:var(--cream);
+  border:2.5px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+  transform:rotate(var(--a)) translateY(-56px) rotate(-45deg);
+  transition:background .2s, transform .2s, opacity .2s;
+}
+.bloom-petal:hover{
+  background:var(--gold-bright);
+  transform:rotate(var(--a)) translateY(-60px) rotate(-45deg) scale(1.1);
+}
+.bloom-petal.awakened{
+  background:var(--vermilion);
+  border-color:var(--gold-bright);
+  opacity:.95;
+  transform:rotate(var(--a)) translateY(-48px) rotate(-45deg) scale(.88);
+}
+@keyframes bloomSpin{to{transform:rotate(360deg)}}
+
+/* ---------- Landmark-Specific Mini-Games (Ramen & Koi) ---------- */
+.mini-wide{max-width:min(460px,94vw)}
+.rm-order{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  justify-content:center;
+}
+.rm-chip{
+  padding:5px 10px;
+  border-radius:999px;
+  border:2px solid var(--ink);
+  background:var(--cream);
+  font:700 12px/1 'Plus Jakarta Sans',sans-serif;
+}
+.rm-chip.next{background:var(--gold-bright);box-shadow:0 0 0 2px var(--vermilion)}
+.rm-chip.done{background:var(--sage);color:var(--washi);opacity:.85}
+.rm-bowl{
+  width:100%;
+  min-height:54px;
+  border:2.5px solid var(--ink);
+  border-radius:0 0 34px 34px;
+  background:#cf2d2a;
+  color:var(--washi);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:8px 12px;
+  font-size:26px;
+  box-shadow:inset 0 6px 0 rgba(250,240,223,.25);
+}
+.rm-bowl small{font:600 12px/1 'Plus Jakarta Sans',sans-serif;opacity:.92}
+.rm-tray{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  width:100%;
+}
+.rm-btn{
+  padding:8px 6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  text-transform:none;
+  letter-spacing:0;
+  font-size:11px;
+  background:var(--cream);
+}
+.rm-btn b{font-size:22px}
+
+.km-pond{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  padding:14px;
+  width:100%;
+  background:#234e5a;
+  border:3px solid var(--ink);
+  border-radius:14px;
+}
+.km-fish{
+  background:var(--fc);
+  color:var(--ink);
+  border:2.5px solid var(--ink);
+  border-radius:999px;
+  padding:10px 14px;
+  font:800 11.5px/1 'Plus Jakarta Sans',sans-serif;
+  box-shadow:3px 3px 0 var(--ink);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.km-fish[style*="#cf2d2a"]{color:#faf0df}
+.km-fish.lit{
+  transform:translateY(-6px) scale(1.1);
+  box-shadow:0 0 0 4px var(--gold-bright), 0 0 22px rgba(243,203,110,.95);
+}
+
+/* ---------- Hanabi Shell Color Selector Dock ---------- */
+.hb-palette{
+  position:fixed;
+  left:50%;
+  bottom:16px;
+  transform:translateX(-50%);
+  z-index:16;
+  display:flex;
+  gap:10px;
+  background:rgba(34,12,18,.84);
+  backdrop-filter:blur(8px);
+  border:2.5px solid #f3cb6e;
+  border-radius:16px;
+  padding:8px 10px;
+  box-shadow:4px 4px 0 rgba(0,0,0,.45);
+}
+.hb-shell{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  padding:8px 14px;
+  border-radius:10px;
+  border:2px solid rgba(250,240,223,.35);
+  background:rgba(250,240,223,.12);
+  color:#faf0df;
+  text-transform:none;
+  letter-spacing:.02em;
+  box-shadow:none;
+}
+.hb-shell:hover{transform:translateY(-2px);box-shadow:none;border-color:#faf0df}
+.hb-shell.selected{
+  background:var(--sc);
+  color:#2a1f1b;
+  border-color:#faf0df;
+  box-shadow:0 0 18px rgba(243,203,110,.65);
+}
+.hb-shell[style*="#cf2d2a"].selected{color:#faf0df}
+.hb-swatch{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--sc);
+  border:2px solid #2a1f1b;
+}
+.hb-shell strong{font-size:12px}
+.hb-shell small{font-size:10px;opacity:.8}
+.hb-palette{
+  bottom:22px;
+  border-width:2px;
+  background:rgba(12,8,10,.82);
+  box-shadow:0 12px 32px rgba(0,0,0,.62), inset 0 1px 0 rgba(243,203,110,.35);
+}
+.hanabi-intro{
+  background:rgba(6,4,6,.26);
+  backdrop-filter:blur(1.5px);
+}
+.hanabi-intro-card{
+  background:rgba(250,240,223,.94);
+  backdrop-filter:blur(10px);
+}
+body.dark-theme .hanabi-intro-card{
+  background:rgba(24,11,14,.92);
+}
+.panel{
+  box-shadow:7px 7px 0 var(--ink), 0 18px 42px rgba(42,16,14,.22);
+}
+.hud-pill{
+  letter-spacing:.09em;
+}
+.btn-primary{
+  box-shadow:4px 4px 0 var(--ink), inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+.hb-shell.hb-bomb{
+  background:linear-gradient(135deg,#cf2d2a,#8c191a);
+  color:#faf0df;
+  border-color:#f3cb6e;
+  box-shadow:0 0 18px rgba(207,45,42,.55);
+}
+.hb-shell.hb-bomb.ready{
+  background:linear-gradient(135deg,#f3cb6e,#e89d3a);
+  color:#2a1f1b;
+  animation:bombPulse 1s ease-in-out infinite;
+}
+.hb-shell.hb-bomb:disabled{
+  opacity:.42;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+@keyframes bombPulse{50%{transform:translateY(-2px) scale(1.05);box-shadow:0 0 26px rgba(243,203,110,.95)}}
+
+/* ---------- Global Dark / Lacquered-Crimson Night Theme ---------- */
+.theme-fab{
+  position:fixed;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:24;
+}
+#ui.street-mode ~ .theme-fab,
+#ui.village-mode ~ .theme-fab,
+#ui.playing ~ .theme-fab{
+  top:auto;
+  left:14px;
+  bottom:86px;
+  transform:none;
+}
+#ui.playing ~ .theme-fab{bottom:14px}
+
+body.dark-theme{
+  background:#1b090e;
+  color:#faf0df;
+}
+body.dark-theme .panel,
+body.dark-theme .bloom-card,
+body.dark-theme .village-dock,
+body.dark-theme .street-dock{
+  background:#281016;
+  color:#faf0df;
+  border-color:#f3cb6e;
+  outline-color:rgba(243,203,110,.35);
+  box-shadow:6px 6px 0 rgba(0,0,0,.55);
+}
+body.dark-theme .panel p,
+body.dark-theme .dock-copy span,
+body.dark-theme .bloom-sub,
+body.dark-theme .hb-rule small,
+body.dark-theme .stamp-card small,
+body.dark-theme .booth-meta{
+  color:#e4cfb6;
+}
+body.dark-theme h2,
+body.dark-theme .dock-copy strong{
+  color:#f3cb6e;
+}
+body.dark-theme .step,
+body.dark-theme .hb-rule,
+body.dark-theme .stamp-card,
+body.dark-theme .acc-btn{
+  background:#38161e;
+  color:#faf0df;
+  border-color:rgba(243,203,110,.52);
+}
+body.dark-theme .step span,
+body.dark-theme .hb-rule strong{
+  color:#faf0df;
+}
+body.dark-theme button.btn-util,
+body.dark-theme button.btn-secondary,
+body.dark-theme .hud-pill,
+body.dark-theme .street-map,
+body.dark-theme .hanabi-meter,
+body.dark-theme .prom-sky-hint,
+body.dark-theme .hana-bubble{
+  background:#2f131a;
+  color:#faf0df;
+  border-color:#f3cb6e;
+  box-shadow:3px 3px 0 rgba(0,0,0,.5);
+}
+body.dark-theme .hana-bubble.excited,
+body.dark-theme .hud-pill.gold,
+body.dark-theme .acc-btn.active,
+body.dark-theme .street-time{
+  background:#f3cb6e;
+  color:#2a1f1b;
+}
+body.dark-theme .booth-body{
+  background:#2f131a;
+  border-color:#f3cb6e;
+}
+body.dark-theme .booth-name{color:#faf0df}
+body.dark-theme .booth.near .booth-body{
+  background:#cf2d2a;
+}
+body.dark-theme .prom-floor{
+  background:#261016;
+  border-top-color:#f3cb6e;
+}
+body.dark-theme .stone-row{
+  background:repeating-linear-gradient(90deg,rgba(243,203,110,.16) 0 54px,transparent 54px 74px);
+}
+body.dark-theme .map-dot{color:#faf0df}
+body.dark-theme .map-dot:hover{background:#471b25}
+body.dark-theme .map-dot.active{background:#cf2d2a;color:#faf0df}
+body.dark-theme button.btn-ico.is-off{
+  background:#230d12;
+  color:#b69c8a;
+}
+body.dark-theme .bloom-petal{background:#3e1922;border-color:#f3cb6e}
+body.dark-theme .bloom-petal.awakened{background:#cf2d2a}
+
+/* ---------- Washi Paper Panels ---------- */
+.panel{
+  background:var(--washi);
+  border:3px solid var(--ink);
+  outline:1.5px solid var(--vermilion);
+  outline-offset:-8px;
+  border-radius:16px;
+  padding:26px 28px;
+  box-shadow:7px 7px 0 var(--ink);
+  max-width:min(580px,94vw);
+  color:var(--ink);
+}
+.panel p{margin:8px 0 14px;color:var(--bark);font-size:15px}
+.panel b{color:var(--vermilion-dark)}
+
+/* ---------- Handcrafted Hana SVG Character Animations ---------- */
+.hero-hana{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px 6px;
+}
+.hero-hana-svg{
+  width:clamp(158px,26vh,230px);
+  height:auto;
+  filter:drop-shadow(0 12px 0 rgba(42,31,27,.22));
+  animation:hanaFloat 2.4s ease-in-out infinite;
+}
+.village-hana-svg{
+  width:118px;
+  height:auto;
+  filter:drop-shadow(0 6px 0 rgba(42,31,27,.24));
+}
+
+.hana-svg .hana-tail{animation:tailWag 1.3s ease-in-out infinite}
+.hana-svg .hana-scarf-tail{animation:scarfWave 1.6s ease-in-out infinite}
+.hana-svg .hana-ear-l{animation:earTwitchL 4.6s ease-in-out infinite}
+.hana-svg .hana-ear-r{animation:earTwitchR 5.2s ease-in-out infinite}
+.hana-svg .hana-bell{animation:bellSwing 1.8s ease-in-out infinite}
+.hana-svg .hana-eyes.blink{transform-origin:110px 108px;animation:eyeBlink 4.2s ease-in-out infinite}
+.hana-svg .hana-arm-wave{animation:armWave .75s ease-in-out infinite alternate}
+.hana-svg .acc-lantern{animation:bellSwing 2.2s ease-in-out infinite;transform-origin:0px 0px}
+
+.hana-avatar.walking .hana-paw-l{animation:pawStep .34s ease-in-out infinite}
+.hana-avatar.walking .hana-paw-r{animation:pawStep .34s ease-in-out -.17s infinite}
+.hana-avatar.walking .hana-head{animation:headBob .34s ease-in-out infinite}
+.hana-avatar.walking .hana-tail{animation:tailWag .55s ease-in-out infinite}
+
+.hana-svg.pose-excited .hana-tail{animation-duration:.5s}
+.hana-svg.pose-pout{animation:poutSway 2.2s ease-in-out infinite}
+
+/* Subtle 3D perspective on festival promenade */
+.promenade{
+  perspective:900px;
+}
+.prom-floor{
+  transform-style:preserve-3d;
+}
+.stone-row{
+  background:
+    linear-gradient(180deg,rgba(42,31,27,.08),rgba(42,31,27,0)),
+    repeating-linear-gradient(90deg,var(--parchment) 0 54px,transparent 54px 74px);
+}
+.booth{
+  transform:translateX(-50%) rotateX(2deg);
+  transform-origin:bottom center;
+}
+.booth:hover,.booth.near{
+  transform:translateX(-50%) translateY(-8px) scale(1.03);
+}
+
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.util-bar{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  z-index:15;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+#petals{position:fixed;left:14px;bottom:14px;z-index:24}
+#ui.village-mode ~ #petals,#ui.street-mode ~ #petals{left:108px;bottom:86px}
+#ui.playing ~ #petals{left:108px;bottom:14px}
+#ui.street-mode{
+  padding:0;
+  overflow:hidden;
+}
+
+/* ---------- Grand Sakura Festival Street (Unlocks at 4/4 Stamps) ---------- */
+button.on-street{
+  background:var(--gold-bright);
+  color:var(--ink);
+  border-color:var(--ink);
+}
+button.on-street:hover{background:#f7da8e}
+
+.street-wrap{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+.street-cv{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:pointer;
+}
+.street-top{
+  position:fixed;
+  top:12px;
+  left:12px;
+  right:12px;
+  z-index:16;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.street-map{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  overflow-x:auto;
+  max-width:70vw;
+  background:var(--washi);
+  border:2.5px solid var(--ink);
+  border-radius:999px;
+  padding:5px 8px;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.map-dot{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1.5px solid transparent;
+  background:transparent;
+  box-shadow:none;
+  font:700 10.5px/1 'Plus Jakarta Sans',sans-serif;
+  text-transform:none;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.map-dot:hover{
+  transform:none;
+  box-shadow:none;
+  background:var(--cream);
+}
+.map-dot.active{
+  background:var(--vermilion);
+  color:var(--washi);
+  border-color:var(--ink);
+}
+.street-hana{
+  position:fixed;
+  left:0;
+  bottom:136px;
+  width:128px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+  z-index:12;
+  transform-origin:50% 94%;
+  will-change:transform;
+}
+.street-hana-svg{
+  width:124px;
+  height:auto;
+  filter:drop-shadow(0 8px 0 rgba(42,31,27,.26));
+}
+.street-dock{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:15;
+  background:var(--washi);
+  border-top:3px solid var(--ink);
+  padding:12px 18px 16px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.street-hud-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.street-time{
+  background:var(--gold-bright);
+  color:var(--ink);
+}
+@media (max-width:720px){
+  .map-dot small{display:none}
+  .street-map{max-width:48vw}
+}
+
+/* ---------- HUD ---------- */
+.hud{
+  position:fixed;
+  top:12px;
+  left:12px;
+  right:12px;
+  z-index:16;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.hud-right{display:flex;gap:8px;align-items:center}
+.hud-pill{
+  background:var(--washi);
+  border:2.5px solid var(--ink);
+  border-radius:999px;
+  padding:8px 14px;
+  font:800 12px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.08em;
+  color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.hud-pill.gold{background:var(--gold-bright)}
+
+/* ---------- Steps ---------- */
+.step{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-align:left;
+  background:var(--cream);
+  border:2px solid var(--ink);
+  border-radius:10px;
+  padding:10px 14px;
+  margin:10px 0;
+}
+.step b{font-size:24px;flex:none}
+.step span{font-size:14px;color:var(--ink)}
+
+/* ---------- Story Card ---------- */
+.story-card{max-width:min(540px,92vw)}
+.story-badge{
+  display:inline-block;
+  font:800 11px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  background:var(--vermilion);
+  color:var(--washi);
+  padding:6px 12px;
+  border-radius:999px;
+  border:2px solid var(--ink);
+  margin-bottom:10px;
+}
+
+/* ---------- Walkable Festival Village ---------- */
+.village-wrap{
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+}
+.village-string{
+  display:flex;
+  justify-content:space-around;
+  align-items:flex-start;
+  padding:0 16px;
+  height:42px;
+  border-top:2.5px solid var(--ink);
+  margin:0 12px;
+  position:relative;
+  pointer-events:none;
+}
+.v-lantern{
+  width:20px;
+  height:26px;
+  border-radius:46%;
+  background:var(--c);
+  border:2px solid var(--ink);
+  box-shadow:0 3px 0 rgba(42,31,27,.22);
+  transform-origin:top;
+  animation:sway 3.2s ease-in-out var(--d) infinite;
+}
+
+.promenade{
+  position:relative;
+  flex:1;
+  width:100%;
+  min-height:300px;
+  cursor:pointer;
+}
+.prom-sky-hint{
+  position:absolute;
+  top:6px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--washi);
+  border:2px solid var(--ink);
+  border-radius:999px;
+  padding:5px 14px;
+  font:700 11px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.06em;
+  color:var(--ink);
+  white-space:nowrap;
+  box-shadow:2.5px 2.5px 0 var(--ink);
+  pointer-events:none;
+}
+
+.booths-layer{
+  position:absolute;
+  inset:0 0 92px 0;
+}
+.booth{
+  position:absolute;
+  bottom:0;
+  transform:translateX(-50%);
+  width:clamp(108px,14vw,152px);
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-transform:none;
+  letter-spacing:0;
+  transition:transform .2s ease;
+}
+.booth:hover,.booth.near{
+  transform:translateX(-50%) translateY(-6px);
+  box-shadow:none;
+}
+.booth-roof{
+  width:108%;
+  background:var(--ink);
+  color:var(--gold-bright);
+  padding:6px 4px;
+  border-radius:8px 8px 2px 2px;
+  border:2px solid var(--ink);
+  font:700 14px/1 'Shippori Mincho',serif;
+  letter-spacing:.14em;
+}
+.booth-noren{
+  width:98%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+  background:transparent;
+}
+.booth-noren i{
+  display:block;
+  height:20px;
+  background:var(--accent);
+  border:2px solid var(--ink);
+  border-top:0;
+  border-radius:0 0 5px 5px;
+}
+.booth-body{
+  position:relative;
+  width:96%;
+  background:var(--washi);
+  border:2.5px solid var(--ink);
+  border-top:0;
+  padding:12px 6px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.booth.near .booth-body{
+  background:var(--gold-bright);
+}
+.booth-name{
+  font:700 13px/1.15 'Shippori Mincho',serif;
+  color:var(--ink);
+}
+.booth-meta{
+  font:700 10px/1 'Plus Jakarta Sans',sans-serif;
+  color:var(--bark);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.booth-stamp{
+  position:absolute;
+  top:-12px;
+  right:-10px;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  background:var(--vermilion);
+  color:var(--washi);
+  border:2px solid var(--ink);
+  border-radius:50%;
+  font:800 13px/1 'Shippori Mincho',serif;
+  box-shadow:2px 2px 0 var(--ink);
+  transform:rotate(-8deg);
+}
+
+.food-cart{
+  position:absolute;
+  bottom:0;
+  transform:translateX(-50%);
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:84px;
+}
+.food-cart:hover,.food-cart.near{
+  transform:translateX(-50%) translateY(-4px);
+  box-shadow:none;
+}
+.cart-awning{
+  font-size:28px;
+  background:var(--washi);
+  border:2.5px solid var(--ink);
+  border-radius:10px 10px 0 0;
+  width:100%;
+  padding:4px 0;
+}
+.cart-body{
+  background:var(--gold-bright);
+  border:2.5px solid var(--ink);
+  border-top:0;
+  width:100%;
+  padding:6px 4px;
+  font:800 10px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.06em;
+  color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.steam{
+  position:relative;
+  height:20px;
+  width:40px;
+  pointer-events:none;
+}
+.steam span{
+  position:absolute;
+  bottom:0;
+  width:6px;
+  height:14px;
+  border-radius:50%;
+  background:rgba(250,240,223,.85);
+  animation:steamUp 1.8s infinite;
+}
+.steam span:nth-child(1){left:6px;animation-delay:0s}
+.steam span:nth-child(2){left:18px;animation-delay:.5s}
+.steam span:nth-child(3){left:30px;animation-delay:1s}
+
+.prom-floor{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:92px;
+  background:var(--cream);
+  border-top:3px solid var(--ink);
+}
+.stone-row{
+  position:absolute;
+  inset:18px 0 auto 0;
+  height:20px;
+  background:repeating-linear-gradient(90deg,var(--parchment) 0 46px,transparent 46px 64px);
+  border-block:1.5px dashed rgba(42,31,27,.22);
+}
+
+.hana-actor{
+  position:absolute;
+  left:0;
+  bottom:42px;
+  width:118px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+  z-index:6;
+  will-change:transform;
+}
+.hana-avatar{
+  transform:scaleX(var(--dir,1));
+  transform-origin:center bottom;
+}
+.hana-avatar.idle{animation:breathe 2.4s ease-in-out infinite}
+.hana-avatar.joy-hop{animation:joyHop .55s cubic-bezier(.2,1.4,.4,1)}
+.hana-avatar.wiggle{animation:wiggle .5s ease-in-out}
+.hana-shadow{
+  width:72px;
+  height:12px;
+  background:rgba(42,31,27,.24);
+  border-radius:50%;
+  margin-top:-6px;
+}
+.hana-bubble{
+  background:var(--washi);
+  border:2px solid var(--ink);
+  border-radius:12px;
+  padding:5px 10px;
+  font:700 11.5px/1.2 'Plus Jakarta Sans',sans-serif;
+  color:var(--ink);
+  white-space:nowrap;
+  box-shadow:2.5px 2.5px 0 var(--ink);
+  margin-bottom:4px;
+  opacity:0;
+  transform:translateY(6px) scale(.92);
+  transition:opacity .2s, transform .2s;
+}
+.hana-bubble.show{opacity:1;transform:translateY(0) scale(1)}
+.hana-bubble.excited{background:var(--gold-bright)}
+.hana-hearts{
+  position:absolute;
+  top:-8px;
+  display:flex;
+  gap:6px;
+  font-size:16px;
+  color:var(--vermilion);
+  opacity:0;
+  pointer-events:none;
+}
+.hana-hearts.pop{animation:heartsPop 1s ease-out forwards}
+
+.village-dock{
+  width:100%;
+  background:var(--washi);
+  border-top:3px solid var(--ink);
+  padding:12px 18px 16px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  z-index:10;
+}
+.dock-copy{text-align:left;display:flex;flex-direction:column;gap:2px}
+.dock-copy strong{font:700 18px/1.1 'Shippori Mincho',serif;color:var(--vermilion-dark)}
+.dock-copy span{font-size:13px;color:var(--bark)}
+.dock-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Passport & Closet ---------- */
+.passport-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin:12px 0 18px;
+}
+.stamp-card{
+  background:var(--cream);
+  border:2px solid var(--ink);
+  border-radius:10px;
+  padding:12px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.stamp-seal{
+  width:44px;height:44px;
+  border-radius:50%;
+  border:2.5px dashed var(--bark);
+  display:grid;place-items:center;
+  font:800 18px/1 'Shippori Mincho',serif;
+  color:var(--bark);
+  opacity:.55;
+}
+.stamp-card.earned .stamp-seal{
+  background:var(--vermilion);
+  color:var(--washi);
+  border:2.5px solid var(--ink);
+  opacity:1;
+  box-shadow:2px 2px 0 var(--ink);
+  transform:rotate(-8deg);
+}
+.stamp-card strong{font-size:12px}
+.stamp-card small{font-size:10.5px;color:var(--bark)}
+
+.closet-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(112px,1fr));
+  gap:8px;
+  margin:10px 0 16px;
+}
+.acc-btn{
+  padding:10px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  text-transform:none;
+  letter-spacing:0;
+  font-size:11.5px;
+  background:var(--cream);
+}
+.acc-btn.active{background:var(--gold-bright)}
+.acc-btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.acc-thumb{width:46px;height:42px;position:relative;display:grid;place-items:center}
+.acc-thumb .acc-svg{position:static;width:42px;height:38px;animation:none}
+
+/* ---------- Victory Screen ---------- */
+.victory-stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--vermilion);
+  color:var(--washi);
+  border:2px solid var(--ink);
+  border-radius:999px;
+  padding:6px 14px;
+  font:800 11.5px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.08em;
+  margin:6px 4px;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.victory-stamp.gold{background:var(--gold-bright);color:var(--ink)}
+.stars-row{font-size:38px;color:var(--vermilion);letter-spacing:.14em;margin:6px 0}
+
+/* ---------- Lantern Master ---------- */
+.lantern-panel{max-width:min(680px,94vw)}
+.puzzle-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.puzzle-head h2{margin:0}
+.puzzle-status{font-weight:700;color:var(--ink) !important;margin:6px 0 12px !important}
+.charms{display:flex;gap:6px;font-size:20px}
+.charm{opacity:.25;color:var(--ink)}
+.charm.on{opacity:1;color:var(--vermilion)}
+.lantern-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:14px;
+  padding:14px 4px 10px;
+}
+.lamp{
+  position:relative;
+  width:clamp(68px,14vw,92px);
+  height:108px;
+  padding:0;
+  border-radius:46%/42%;
+  border:2.5px solid var(--ink);
+  background:repeating-linear-gradient(transparent 0 14px,rgba(42,31,27,.18) 14px 16px),var(--lc);
+  box-shadow:4px 4px 0 var(--ink);
+  transform-origin:top;
+  animation:sway 3.2s ease-in-out var(--d) infinite;
+}
+.lamp::before,.lamp::after{
+  content:'';
+  position:absolute;
+  left:24%;
+  width:52%;
+  height:9px;
+  background:var(--ink);
+  border-radius:3px;
+}
+.lamp::before{top:-6px}
+.lamp::after{bottom:-6px}
+.lamp i{
+  font-style:normal;
+  font:800 32px/1 'Shippori Mincho',serif;
+  color:var(--washi);
+  text-shadow:0 2px 0 rgba(42,31,27,.4);
+}
+.lamp.on{
+  background:radial-gradient(#ffffff,#f3cb6e 55%,var(--lc));
+  box-shadow:0 0 0 4px var(--gold-bright), 0 0 28px rgba(243,203,110,.95);
+  transform:scale(1.12);
+}
+.puzzle-foot{
+  display:flex;
+  justify-content:space-between;
+  font:800 12px/1 'Plus Jakarta Sans',sans-serif;
+  color:var(--bark);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:2px dashed rgba(42,31,27,.22);
+}
+
+/* ---------- Koi Carnival ---------- */
+.koi-panel{max-width:min(540px,94vw)}
+.koi-moves{
+  background:var(--vermilion);
+  color:var(--washi);
+  border:2px solid var(--ink);
+  border-radius:999px;
+  padding:6px 14px;
+  font:800 12px/1 'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.08em;
+}
+.koi-stage{
+  position:relative;
+  display:inline-block;
+  margin:6px auto 0;
+  padding:10px;
+  background:#234e5a;
+  border:3px solid var(--ink);
+  border-radius:12px;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.koi-grid{
+  display:grid;
+  grid-template-columns:repeat(var(--n),auto);
+  gap:6px;
+}
+.tile{
+  width:clamp(46px,11vw,62px);
+  aspect-ratio:1;
+  padding:0;
+  border-radius:8px;
+  border:2px solid var(--ink);
+  background:var(--cream);
+  position:relative;
+  box-shadow:none;
+}
+.tile:hover{transform:none;box-shadow:inset 0 0 0 2px var(--gold)}
+.tile i{
+  position:absolute;
+  background:#7c9ea6;
+  left:37%;top:37%;width:26%;height:26%;
+}
+.tile.wet i{background:var(--vermilion)}
+.tile i.d0{top:0;height:50%}
+.tile i.d1{left:50%;width:50%}
+.tile i.d2{top:50%;height:50%}
+.tile i.d3{left:0;width:50%}
+.lotus{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  opacity:.72;
+  pointer-events:none;
+}
+.lotus.lit{opacity:1;filter:drop-shadow(0 0 6px var(--gold-bright));transform:scale(1.12)}
+.tile.pearl-pop .lotus{animation:joyHop .4s ease}
+.gate{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:var(--gold-bright);
+  color:var(--ink);
+  border:1.5px solid var(--ink);
+  font:800 8px/1 'Plus Jakarta Sans',sans-serif;
+  padding:2px 3px;
+  border-radius:3px;
+  pointer-events:none;
+}
+.gate-l{left:-10px}
+.gate-r{right:-14px}
+.koi-fish{
+  position:absolute;
+  font-size:26px;
+  transform:translate(-50%,-50%);
+  transition:left .18s ease, top .18s ease;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 0 rgba(42,31,27,.45));
+}
+
+/* ---------- Animations ---------- */
+@keyframes frames{to{background-position-x:112.5%}}
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes sway{50%{rotate:5deg}}
+@keyframes breathe{50%{transform:scaleX(var(--dir,1)) translateY(-4px)}}
+@keyframes joyHop{
+  0%,100%{transform:scaleX(var(--dir,1)) translateY(0)}
+  45%{transform:scaleX(var(--dir,1)) translateY(-28px) scale(1.06)}
+}
+@keyframes wiggle{
+  0%,100%{transform:scaleX(var(--dir,1)) rotate(0)}
+  25%{transform:scaleX(var(--dir,1)) rotate(-8deg)}
+  75%{transform:scaleX(var(--dir,1)) rotate(8deg)}
+}
+@keyframes heartsPop{
+  0%{opacity:0;transform:translateY(4px) scale(.6)}
+  25%{opacity:1;transform:translateY(-18px) scale(1.1)}
+  100%{opacity:0;transform:translateY(-44px) scale(.9)}
+}
+@keyframes steamUp{
+  0%{opacity:0;transform:translateY(4px) scale(.7)}
+  50%{opacity:.9}
+  100%{opacity:0;transform:translateY(-18px) scale(1.15)}
+}
+
+@keyframes hanaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tailWag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(12deg)}}
+@keyframes scarfWave{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+@keyframes earTwitchL{0%,84%,100%{transform:rotate(-4deg)}88%{transform:rotate(-16deg)}92%{transform:rotate(-4deg)}}
+@keyframes earTwitchR{0%,72%,100%{transform:rotate(4deg)}76%{transform:rotate(16deg)}80%{transform:rotate(4deg)}}
+@keyframes bellSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes eyeBlink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(0.1)}}
+@keyframes armWave{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+@keyframes pawStep{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes headBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes poutSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+@media (max-width:720px){
+  .util-bar{left:10px;right:10px;bottom:calc(54px + env(safe-area-inset-bottom));justify-content:center;gap:6px}
+  button.btn-util{padding:7px 11px;font-size:10px}
+  #petals{left:10px;bottom:calc(12px + env(safe-area-inset-bottom));transform:none}
+  #ui.village-mode ~ #petals,#ui.street-mode ~ #petals{left:92px;bottom:calc(96px + env(safe-area-inset-bottom))}
+  #ui.village-mode ~ .theme-fab,#ui.street-mode ~ .theme-fab{left:10px;bottom:calc(96px + env(safe-area-inset-bottom))}
+  #ui.playing ~ #petals{left:92px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  #ui.playing ~ .theme-fab{left:10px;bottom:calc(12px + env(safe-area-inset-bottom))}
+
+  /* Keep village booths cleanly spaced on 360px phones */
+  .booth{width:clamp(74px,19vw,108px)}
+  .booth-medallion .g-icon{width:40px;height:40px}
+  .booth-medallion{margin-bottom:-10px}
+  .booth-roof{font-size:11px;padding:4px 2px}
+  .booth-noren i{height:14px}
+  .booth-body{padding:8px 3px 6px}
+  .booth-name{font-size:9.5px}
+  .booth-meta{font-size:8.5px}
+  .food-cart{width:64px}
+  .cart-awning{font-size:20px}
+  .cart-body{font-size:8.5px;padding:4px 2px}
+  .village-dock,.street-dock{padding:9px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+  .dock-copy strong{font-size:14.5px}
+  .dock-copy span{font-size:11px}
+  .prom-sky-hint{font-size:10px;white-space:normal;max-width:92vw}
+
+  /* Compact touch-friendly Hanabi dock & Hana position on phones */
+  .hb-palette{
+    max-width:96vw;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    padding:6px;
+    gap:6px;
+  }
+  .hb-shell{padding:7px 9px;gap:2px}
+  .hb-shell strong{font-size:10.5px}
+  .hb-shell small{display:none}
+  .hanabi-hana{left:8px;bottom:calc(142px + env(safe-area-inset-bottom))}
+  .hanabi-hana-svg{width:70px}
+  .hanabi-hana .hana-bubble{display:none}
+  .hanabi-hud{gap:6px}
+  .hanabi-meter{padding:5px 10px;font-size:10px;gap:6px}
+  .hb-bar{width:62px}
+  .hud-pill{padding:6px 10px;font-size:10.5px}
+
+  /* Compact Lantern & Koi grids on small portrait phones */
+  .lantern-row{gap:8px}
+  .lamp{width:clamp(54px,16vw,78px);height:88px}
+  .lamp i{font-size:24px}
+  .tile{width:clamp(40px,13vw,56px)}
+  .panel{padding:18px 16px}
+}
